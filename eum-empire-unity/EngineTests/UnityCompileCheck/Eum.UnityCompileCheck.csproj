@@ -1,0 +1,25 @@
+<!--
+  Unity 에디터 없이 Assets/Scripts의 Game·Render·UI 코드를 컴파일 검증합니다.
+  UnityEngine 참조 어셈블리(UnityEngine.Modules 2021.3.33)로 컴파일하므로, 2021.3과 Unity 6 양쪽에 있는 API만 쓰는지 확인됩니다.
+  실행용이 아니라 컴파일(타입·문법) 검사 전용입니다.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssetTargetFallback>net45;net46;net471;net472</AssetTargetFallback>
+    <NoWarn>NU1701</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/Scripts/Game/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/Render/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/UI/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="UnityEngine.Modules" Version="2021.3.33" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+    <ProjectReference Include="../Eum.Engine.csproj" />
+  </ItemGroup>
+</Project>
