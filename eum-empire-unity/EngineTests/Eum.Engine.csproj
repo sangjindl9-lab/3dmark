@@ -1,0 +1,19 @@
+<!-- Unity와 같은 제약(.NET Standard 2.1, C# 9)으로 엔진 소스(Assets/Scripts/Engine)를 컴파일합니다. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Eum.Engine</AssemblyName>
+    <RootNamespace>Eum.Engine</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Assets/Scripts/Engine/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Unity 패키지 com.unity.nuget.newtonsoft-json 3.2.1 과 같은 Json.NET 13.0.2 -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+  </ItemGroup>
+</Project>
